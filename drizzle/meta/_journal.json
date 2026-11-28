@@ -442,6 +442,34 @@
       "when": 1793549086179,
       "tag": "0062_garmin_workouts",
       "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "7",
+      "when": 1795782115977,
+      "tag": "0063_ai_connections",
+      "breakpoints": true
+    },
+    {
+      "idx": 64,
+      "version": "7",
+      "when": 1795855202614,
+      "tag": "0064_session_changes",
+      "breakpoints": true
+    },
+    {
+      "idx": 65,
+      "version": "7",
+      "when": 1795855620043,
+      "tag": "0065_pain_changes_flag",
+      "breakpoints": true
+    },
+    {
+      "idx": 66,
+      "version": "7",
+      "when": 1795856156193,
+      "tag": "0066_ai_permissions_and_undo",
+      "breakpoints": true
     }
   ]
 }

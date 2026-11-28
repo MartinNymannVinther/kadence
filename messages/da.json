@@ -446,6 +446,7 @@
       "team": "Holdet",
       "me": "Profil",
       "devices": "Enheder",
+      "aiConnections": "Din AI",
       "subscription": "Abonnement",
       "billing": "Betaling",
       "prices": "Priser",
@@ -1034,7 +1035,7 @@
       },
       "calendar": {
         "title": "Kalenderen",
-        "body": "Kalenderen viser en uge ad gangen. På en computer står dagene side om side, på telefonen under hinanden, og holdets uge er et kort pr. rytter. Træneren kan trække et træningspas til en anden dag; på telefonen bruger du \"Flyt\" i træningspassets menu. Løb, eksamen, skole, lejr, ferie og sygdom står som små mærker. Farverne viser, hvordan det gik: grøn er som planlagt, gul er tæt på planen, rød er din egen version eller ikke nået, og grå er ikke kørt endnu. Der står altid et ord ved farven. Et træningspas kan have et tidspunkt og et mødested, fx \"17.30 fra klubhuset\". En hel uge lægges ind under \"Planlæg ugen\": vælg ryttere, eventuelt en hel årgang med ét tryk, og start fra en tom uge, sidste uge, et forløb eller et forslag fra AI'en. Du ser, hvad ugen giver mod sæsonplanen, før du lægger den ind, og du kan gentage den i flere uger eller gemme den som forløb. Skal ét træningspas gå igen, fx styrke hver tirsdag og torsdag, slår du \"Gentag på faste ugedage\" til, når du lægger det ind; \"Ret\" og \"Slet\" kan også tage resten af serien. \"Kopiér ugen før\" lægger hver rytters egne træningspas fra en anden uge ind på de samme ugedage. \"Del ugen\" laver en tekst med ugens træningspas, tider og steder til holdets chat, uden noget om rytternes trivsel."
+        "body": "Kalenderen viser en uge ad gangen. På en computer står dagene side om side, på telefonen under hinanden, og holdets uge er et kort pr. rytter. Træneren kan trække et træningspas til en anden dag; på telefonen bruger du \"Flyt\" i træningspassets menu. Løb, eksamen, skole, lejr, ferie og sygdom står som små mærker. Farverne viser, hvordan det gik: grøn er som planlagt, gul er tæt på planen, rød er din egen version eller ikke nået, og grå er ikke kørt endnu. Der står altid et ord ved farven. Et træningspas kan have et tidspunkt og et mødested, fx \"17.30 fra klubhuset\". En hel uge lægges ind under \"Planlæg ugen\": vælg ryttere, eventuelt en hel årgang med ét tryk, og start fra en tom uge, sidste uge, et forløb eller et forslag fra AI'en. Du ser, hvad ugen giver mod sæsonplanen, før du lægger den ind, og du kan gentage den i flere uger eller gemme den som forløb. Skal ét træningspas gå igen, fx styrke hver tirsdag og torsdag, slår du \"Gentag på faste ugedage\" til, når du lægger det ind; \"Ret\" og \"Slet\" kan også tage resten af serien. \"Kopiér ugen før\" lægger hver rytters egne træningspas fra en anden uge ind på de samme ugedage. \"Del ugen\" laver en tekst med ugens træningspas, tider og steder til holdets chat, uden noget om rytternes trivsel. Skal et træningspas flyttes eller springes over, gør du det i træningspassets menu eller på I dag, og du kan sige hvorfor med ét tryk. Et træningspas, der springes over, bliver stående gråt og tæller ikke med i timerne."
       },
       "search": {
         "title": "Søg",
@@ -1178,15 +1179,18 @@
     },
     "news": {
       "title": "Nyt fra rytterne",
-      "hint": "Kommentarer på træningspas og noter fra check-in, nyeste først. Svar skrives i træningspassets egen tråd.",
-      "empty": "Ingen kommentarer eller noter de seneste 14 dage.",
+      "hint": "Kommentarer på træningspas, noter fra check-in og træningspas, rytterne har flyttet eller sprunget over, nyeste først. Svar skrives i træningspassets egen tråd.",
+      "empty": "Ingen kommentarer, noter eller ændringer de seneste 14 dage.",
       "comment": "Kommentar til {about}",
       "commentRide": "Kommentar til en tur",
       "checkin": "Check-in",
+      "moved": "Flyttede {about} til {day}",
+      "skipped": "Sprang {about} over",
       "quote": "“{text}”",
       "when": "{day} {clock}",
       "today": "i dag",
-      "yesterday": "i går"
+      "yesterday": "i går",
+      "viaAi": "via egen AI"
     },
     "parent": {
       "link": "{count, plural, one {Se dit barns uge} other {Se dine børns uger}}"
@@ -1351,7 +1355,8 @@
     "uciUnknown": "Cykling Danmark kender ikke det UCI ID. Tjek tallet på licensen.",
     "exerciseUnknown": "En af øvelserne findes ikke længere. Genindlæs siden og vælg igen.",
     "exerciseArchived": "En af øvelserne er arkiveret, så den kan ikke komme med i et program. Du kan tage den frem igen i biblioteket eller vælge en anden.",
-    "planExpired": "Arbejdsrummet kan kun læses nu, fordi prøveperioden eller abonnementet er udløbet. Du kan stadig se alt og hente det ud."
+    "planExpired": "Arbejdsrummet kan kun læses nu, fordi prøveperioden eller abonnementet er udløbet. Du kan stadig se alt og hente det ud.",
+    "changedSince": "Det er ændret siden, så Kadence lader det stå. Ret det selv, hvis det skal være anderledes."
   },
   "calendar": {
     "title": "Kalender",
@@ -1495,6 +1500,8 @@
       "open": "Åbn",
       "edit": "Ret",
       "move": "Flyt",
+      "skip": "Spring over",
+      "unskip": "Fortryd spring over",
       "copy": "Kopiér",
       "delete": "Slet"
     },
@@ -2169,6 +2176,7 @@
       "uploadBody": "En tur fra rytterens FIT-fil, hvis rytteren ikke selv har hentet den.",
       "profile": "Profil og tærskler",
       "records": "Rekorder",
+      "changes": "Ændringer i planen",
       "goals": "Procesmål"
     },
     "erase": {
@@ -2345,7 +2353,8 @@
       "missed": "Ikke nået",
       "today": "I dag",
       "planned": "Planlagt",
-      "unplanned": "Uden plan"
+      "unplanned": "Uden plan",
+      "skipped": "Sprunget over"
     },
     "deviation": {
       "open": "{state}. Se hvorfor",
@@ -2754,6 +2763,7 @@
       "sleep_below_minimum": "Søvnen har i snit været {average} timer de seneste {nights, plural, one {# nat} other {# nætter}}. 14–17-årige har brug for mindst {minimum} timer.",
       "compliance": "{red} af {judged} træningspas i denne uge gik anderledes end planlagt. Måske kan planen tilpasses ugen.",
       "mid_zone": "Mellemzonen fylder {mid} % af de {sessions} træningspas og løbsdage de sidste fire uger. \"Lav intensitet først\" lægger højst {limit} % der fra november til februar.",
+      "changed_for_pain": "{count} træningspas er flyttet eller sprunget over pga. ondt eller skade denne uge. Måske er det en snak værd, før næste uge lægges.",
       "known_pain_lasting": "Kendt smerte ({place}) i check-ins tre uger i træk. ATK anbefaler, at smerter, der bliver ved hos unge, bliver set af en voksen, gerne en fysioterapeut. Måske er det en snak værd.",
       "signs": "Tegn: {signs}"
     },
@@ -2784,6 +2794,7 @@
       "pain": "Smerte",
       "sleep_short": "Kort søvn",
       "sleep_below_minimum": "For lidt søvn",
+      "changed_for_pain": "Ondt eller skade flere gange",
       "known_pain_lasting": "Kendt smerte i tre uger"
     },
     "resolve": {
@@ -6509,6 +6520,140 @@
       "withdrawTitle": "Træk dit ja tilbage?",
       "withdrawBody": "AI'en holder op med at læse dine ture fra Garmin med det samme. Dine ture og alt andet bliver, som det er.",
       "withdrawn": "Dit ja er trukket tilbage."
+    }
+  },
+  "changes": {
+    "why": "Hvorfor? Du behøver ikke svare.",
+    "note": "Kommentar",
+    "noteWho": "Kun rytteren og trænerne kan læse kommentaren.",
+    "reason": {
+      "ill": "Syg",
+      "pain": "Ondt eller skade",
+      "tired": "Træt",
+      "school": "Skole eller arbejde",
+      "weather": "Vejret",
+      "time": "Tid",
+      "travel": "Rejse",
+      "other": "Andet"
+    },
+    "patterns": {
+      "title": "Ændringer i planen",
+      "hint": "Træningspas, der er flyttet eller sprunget over de sidste otte uger, og de mønstre, Kadence ser i dem.",
+      "empty": "Ingen træningspas er flyttet eller sprunget over de sidste otte uger.",
+      "counts": "{moved} flyttet · {skipped} sprunget over",
+      "weekday": "Tit om {day}en: {count} af {total} ændringer ramte et træningspas den dag. Måske passer en anden dag bedre.",
+      "weekdayWhy": "Tit om {day}en: {count} af {total} ændringer ramte et træningspas den dag, oftest med grunden „{reason}“. Måske passer en anden dag bedre.",
+      "reason": "Grunden var oftest „{reason}“: {count} af {total} ændringer.",
+      "long": "Lange træningspas: {count} af {total} ændringer ramte et træningspas på to timer eller mere. Måske kan de deles op eller lægges, hvor der er mere tid.",
+      "strength": "Styrke: {count} af {total} ændringer ramte et styrkepas. Måske er en anden dag eller en kortere udgave lettere at nå.",
+      "moved": "flyttet til {day}",
+      "skipped": "sprunget over",
+      "unskipped": "planlagt igen",
+      "byCoach": "af træneren",
+      "plannerHint": "Mønstre i rytternes ændringer",
+      "viaAi": "via egen AI"
+    },
+    "skip": {
+      "title": "Spring træningspasset over",
+      "body": "Det bliver stående i kalenderen, gråt, og tæller ikke med i timerne.",
+      "confirm": "Spring over",
+      "done": "Træningspasset er sprunget over.",
+      "undo": "Fortryd",
+      "undone": "Træningspasset er planlagt igen.",
+      "line": "Sprunget over: {reason}",
+      "lineNoReason": "Sprunget over"
+    }
+  },
+  "connect": {
+    "metaTitle": "Forbind din AI",
+    "title": "{client} vil gerne læse din træning",
+    "returnsTo": "Når du har svaret, sender Kadence dig tilbage til {host}.",
+    "workspace": "Arbejdsrum",
+    "workspaceOne": "Forbindelsen gælder {workspace}.",
+    "mayTitle": "Det må assistenten",
+    "mayNotTitle": "Assistenten kan ikke",
+    "mayNotOthers": "se andres data, heller ikke dine holdkammeraters",
+    "mayNotGarmin": "læse ture, der er kommet ind fra Garmin",
+    "where": "Det, assistenten læser, sendes til den tjeneste, du selv har valgt, og den kan ligge uden for EU. Du kan fjerne forbindelsen igen under Indstillinger → Din AI.",
+    "name": "Navnet på assistenten har den selv opgivet. Adressen ovenfor er den, du kan stole på.",
+    "accept": "Ja, giv adgang",
+    "deny": "Nej tak",
+    "back": "Tilbage",
+    "error": "Det lykkedes ikke. Prøv igen om lidt.",
+    "unknownTitle": "Kadence kender ikke assistenten",
+    "unknownBody": "Start forbindelsen forfra fra din assistent.",
+    "refused": {
+      "notRider": "Lige nu kan kun ryttere forbinde deres egen AI, og kun til deres egne data. Alt andet i Kadence virker som før.",
+      "tooYoung": "Du kan selv forbinde en AI fra det år, du fylder 15. Sådan siger databeskyttelsesloven. Alt andet i Kadence virker som før."
+    },
+    "mayHint": "Du bestemmer selv. Læse er slået til, ændre og slette er slået fra, til du slår dem til. Du kan ændre det når som helst under Indstillinger → AI-forbindelser.",
+    "mayNotSend": "sende noget, hverken beskeder eller mails"
+  },
+  "aiConnections": {
+    "title": "Din AI",
+    "intro": "Her ser du de assistenter, du har givet adgang til din træning i Kadence, fx Claude, Le Chat eller ChatGPT. Forbindelserne gælder dette arbejdsrum, og kun du kan se dem.",
+    "empty": "Du har ikke forbundet nogen assistent endnu.",
+    "created": "Forbundet {date}",
+    "lastUsed": "Sidst brugt {when}",
+    "neverUsed": "Ikke brugt endnu",
+    "remove": "Fjern",
+    "removeTitle": "Fjern {name}?",
+    "removeBody": "Assistenten kan ikke længere læse din træning, fra det øjeblik du fjerner den. Vil du bruge den igen, forbinder du den forfra.",
+    "removed": "Forbindelsen er fjernet.",
+    "howTitle": "Sådan forbinder du",
+    "howBody": "Tilføj Kadence som en forbindelse (en connector) i din assistent med adressen her. Assistenten sender dig til Kadence, hvor du logger ind og siger ja.",
+    "address": "Adresse:",
+    "claude": "Claude: tilføj en egen connector under Indstillinger → Connectors. Det virker også med en gratis konto.",
+    "leChat": "Le Chat: tilføj en MCP-connector, og vælg login med OAuth.",
+    "chatgpt": "ChatGPT: OpenAI lader i dag kun Business-, Enterprise- og Edu-konti bruge egne forbindelser fuldt ud. Med Pro kan den kun læse.",
+    "where": "Det, assistenten læser, sendes til den tjeneste, du har valgt, og den kan ligge uden for EU. Ture fra Garmin kommer ikke med.",
+    "refused": {
+      "notRider": "Lige nu kan kun ryttere forbinde deres egen AI, og kun til deres egne data. Alt andet i Kadence virker som før.",
+      "tooYoung": "Du kan selv forbinde en AI fra det år, du fylder 15. Sådan siger databeskyttelsesloven. Alt andet i Kadence virker som før."
+    },
+    "permissions": {
+      "title": "Hvad må den?",
+      "saved": "Gemt. Det gælder fra assistentens næste kald.",
+      "always": "Uanset hvad du slår til, kan din AI kun røre dine egne data, aldrig andres, og den sender aldrig noget. Alt, den ændrer eller sletter, kan du fortryde her i 30 dage.",
+      "group": {
+        "read": "Læse",
+        "write": "Ændre",
+        "delete": "Slette"
+      },
+      "read_sessions": "Dine træningspas og din kalender",
+      "read_rides": "Dine ture",
+      "read_checkins": "Dine check-ins",
+      "read_form": "Din form",
+      "read_season": "Din sæsonplan",
+      "write_checkin": "Gemme dagens check-in",
+      "write_ride_feedback": "Skrive hvor hårdt en tur var, og en note",
+      "write_move_skip": "Flytte og springe træningspas over",
+      "write_sessions": "Lægge og rette træningspas i din kalender",
+      "delete_sessions": "Slette træningspas",
+      "delete_manual": "Slette aktiviteter, du har skrevet ind i hånden",
+      "delete_rides": "Slette ture",
+      "delete_checkins": "Slette check-ins"
+    },
+    "actions": {
+      "title": "Det har din AI gjort",
+      "hint": "Det, din AI har ændret eller slettet de sidste 30 dage. Fortryd sætter det tilbage, som det var.",
+      "empty": "Din AI har ikke ændret eller slettet noget.",
+      "undo": "Fortryd",
+      "undone": "Fortrudt",
+      "undoneNow": "Det er sat tilbage.",
+      "tool": {
+        "save_my_checkin": "Gemte en check-in",
+        "rate_my_ride": "Skrev hvor hårdt en tur var",
+        "move_my_session": "Flyttede et træningspas",
+        "skip_my_session": "Sprang et træningspas over",
+        "unskip_my_session": "Planlagde et træningspas igen",
+        "add_my_session": "Lagde et træningspas",
+        "update_my_session": "Rettede et træningspas",
+        "delete_my_session": "Slettede et træningspas",
+        "delete_my_manual_activity": "Slettede en aktivitet",
+        "delete_my_ride": "Slettede en tur",
+        "delete_my_checkin": "Slettede en check-in"
+      }
     }
   }
 }

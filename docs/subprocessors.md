@@ -116,7 +116,11 @@ is saved or sent on its own (dogma five).
   the same as above for that rider's class, plus — only because the
   team has turned on "Må AI'en læse rytternes data" (`team_settings`, ADR 0017) — that rider's bike hours for the last few weeks and the _kind_
   of any open guardrail flag (a word such as "fatigue" or "pain", never
-  the check-in's own text, never a weight or a body measurement).
+  the check-in's own text, never a weight or a body measurement), and
+  the patterns in the rider's moved and skipped sessions over the last
+  eight weeks as codes and counts — "Tuesday, 3 of 4 changes, mostly
+  school" (ADR 0119) — never the words a rider or coach wrote beside a
+  change.
 - **"Mandagsoverblikket", the coach's Monday brief**
   (`src/modules/assist/coach-brief.ts`): only where the same switch is
   on, each flagged rider's first name and the kind and severity of
@@ -226,6 +230,45 @@ What this means in practice:
 - **Leaving is complete.** Disconnecting stops everything; what the
   provider already holds about the rider's own rides is between the rider
   and the provider, and Kadence neither sees nor controls it.
+
+## An assistant a person chooses to connect
+
+A rider can connect their own assistant (Claude, ChatGPT, Le Chat or
+another that speaks MCP) to Kadence (docs/adr/0118, `docs/plan-mcp.md`).
+Like Wahoo and Garmin, it is not Kadence's to choose and not on the table
+above: the person picks it, signs in to Kadence and says yes on
+Kadence's consent page, for one workspace. From then on the assistant
+fetches when the person asks it something, and only what the connection
+allows. Kadence calls no model here and sends nothing by itself.
+
+- **Who.** A rider, about themselves, from the year they turn 15
+  (databeskyttelsesloven § 6, stk. 2 and 3). Not a coach yet, not a
+  parent. Only the person sees their connections, on Indstillinger → Din
+  AI, and removes them there; a removed connection is refused at the
+  assistant's next call.
+- **What goes.** The rider's own plan, rides (minutes, km, load, how hard
+  it felt, the rider's note), form, check-ins and season plan, as the
+  rider sees them in Kadence. Never another person's data, never a GPS
+  track or a ride file, never a weight.
+- **Not Garmin's.** A ride that came in through Garmin keeps only what
+  Kadence itself holds about it: that it was ridden, the rider's own
+  rating, feel and note, and the planned session's day and title when it
+  was planned. Its time, distance, load, heart rate, power and the day of
+  a ride nobody planned stay, and the form, which is built on the rides,
+  is not given at all to a rider who has rides from Garmin: Garmin's data
+  does not go to a model the rider chose.
+- **Where it goes** is the assistant's maker, wherever they keep it; for
+  some that is outside the EU. That is the person's choice for their own
+  data, and the consent page says it before the yes.
+- **Changing and deleting are the person's choice** (docs/adr/0120). A
+  new connection can read and nothing else; the person turns on, switch
+  by switch, what it may change or delete of their own, and can take any
+  change back under AI-forbindelser for 30 days. What the assistant sends
+  Kadence to change goes to nobody else; nothing is mailed or messaged.
+  The trail marks every row an assistant writes
+  (`actor_type = 'ai_connection'`).
+- **Off with `MCP=off`.** The installation then offers no connection, and
+  the OAuth endpoints answer 404.
 
 ## The browser's push service, for reminders
 

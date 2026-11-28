@@ -446,6 +446,7 @@
       "team": "Team",
       "me": "Profile",
       "devices": "Devices",
+      "aiConnections": "Your AI",
       "subscription": "Subscription",
       "billing": "Billing",
       "prices": "Prices",
@@ -1034,7 +1035,7 @@
       },
       "calendar": {
         "title": "The calendar",
-        "body": "The calendar shows one week at a time. On a computer the days stand side by side, on a phone one below the other, and the team's week is one card per rider. The coach can drag a session to another day; on a phone you use \"Move\" in the session's menu. Races, exams, school, camps, holidays and illness sit in the calendar as small labels. The colours show how it went: green is as planned, yellow is close to the plan, red is your own version or not reached, and grey is not ridden yet. There is always a word beside the colour. A session can have a time and a meeting place, say \"17:30 from the clubhouse\". A whole week is laid in under \"Plan the week\": choose riders, a whole class with one tap if you like, and start from an empty week, last week, a block or a proposal from the AI. You see what the week gives against the season plan before you lay it in, and you can repeat it over several weeks or save it as a block. If one session should come back, say strength every Tuesday and Thursday, turn on \"Repeat on set weekdays\" when you add it; \"Edit\" and \"Delete\" can also take the rest of the series. \"Copy the week before\" lays each rider's own sessions from another week on the same weekdays. \"Share the week\" makes a text with the week's sessions, times and places for the team's chat, with nothing about the riders' wellbeing."
+        "body": "The calendar shows one week at a time. On a computer the days stand side by side, on a phone one below the other, and the team's week is one card per rider. The coach can drag a session to another day; on a phone you use \"Move\" in the session's menu. Races, exams, school, camps, holidays and illness sit in the calendar as small labels. The colours show how it went: green is as planned, yellow is close to the plan, red is your own version or not reached, and grey is not ridden yet. There is always a word beside the colour. A session can have a time and a meeting place, say \"17:30 from the clubhouse\". A whole week is laid in under \"Plan the week\": choose riders, a whole class with one tap if you like, and start from an empty week, last week, a block or a proposal from the AI. You see what the week gives against the season plan before you lay it in, and you can repeat it over several weeks or save it as a block. If one session should come back, say strength every Tuesday and Thursday, turn on \"Repeat on set weekdays\" when you add it; \"Edit\" and \"Delete\" can also take the rest of the series. \"Copy the week before\" lays each rider's own sessions from another week on the same weekdays. \"Share the week\" makes a text with the week's sessions, times and places for the team's chat, with nothing about the riders' wellbeing. To move or skip a session, use its menu or Today, and say why with one tap. A skipped session stays, grey, and does not count in the hours."
       },
       "search": {
         "title": "Search",
@@ -1178,15 +1179,18 @@
     },
     "news": {
       "title": "News from the riders",
-      "hint": "Comments on sessions and notes from check-ins, newest first. Replies go in the session's own thread.",
-      "empty": "No comments or notes in the last 14 days.",
+      "hint": "Comments on sessions, notes from check-in and sessions the riders moved or skipped, newest first. Answers go in the session's own thread.",
+      "empty": "No comments, notes or changes in the last 14 days.",
       "comment": "Comment on {about}",
       "commentRide": "Comment on a ride",
       "checkin": "Check-in",
+      "moved": "Moved {about} to {day}",
+      "skipped": "Skipped {about}",
       "quote": "“{text}”",
       "when": "{day} {clock}",
       "today": "today",
-      "yesterday": "yesterday"
+      "yesterday": "yesterday",
+      "viaAi": "via own AI"
     },
     "parent": {
       "link": "{count, plural, one {See your child's week} other {See your children's weeks}}"
@@ -1351,7 +1355,8 @@
     "uciUnknown": "Cykling Danmark does not know that UCI ID. Check the number on the licence.",
     "exerciseUnknown": "One of the exercises no longer exists. Reload the page and choose again.",
     "exerciseArchived": "One of the exercises is archived, so it cannot go into a programme. You can bring it back in the library or choose another.",
-    "planExpired": "This workspace is read only now, because its trial or subscription has ended. You can still see everything and take it out."
+    "planExpired": "This workspace is read only now, because its trial or subscription has ended. You can still see everything and take it out.",
+    "changedSince": "It has been changed since, so Kadence leaves it. Change it yourself if it should be different."
   },
   "calendar": {
     "title": "Calendar",
@@ -1495,6 +1500,8 @@
       "open": "Open",
       "edit": "Edit",
       "move": "Move",
+      "skip": "Skip",
+      "unskip": "Undo skip",
       "copy": "Copy",
       "delete": "Delete"
     },
@@ -2169,6 +2176,7 @@
       "uploadBody": "A ride from the rider's FIT file, if the rider has not uploaded it themselves.",
       "profile": "Profile and thresholds",
       "records": "Records",
+      "changes": "Changes to the plan",
       "goals": "Process goals"
     },
     "erase": {
@@ -2345,7 +2353,8 @@
       "missed": "Not reached",
       "today": "Today",
       "planned": "Planned",
-      "unplanned": "Unplanned"
+      "unplanned": "Unplanned",
+      "skipped": "Skipped"
     },
     "deviation": {
       "open": "{state}. See why",
@@ -2754,6 +2763,7 @@
       "sleep_below_minimum": "{nights, plural, one {Sleep has averaged {average} h over the last night. 14–17-year-olds need at least {minimum} h.} other {Sleep has averaged {average} h over the last # nights. 14–17-year-olds need at least {minimum} h.}}",
       "compliance": "{red} of {judged} sessions this week went differently from the plan. Perhaps the plan can be fitted to the week.",
       "mid_zone": "The middle zone holds {mid} % of the {sessions} sessions and race days over the last four weeks. \"Low intensity first\" puts at most {limit} % there from November to February.",
+      "changed_for_pain": "{count} sessions were moved or skipped for pain or injury this week. It may be worth a talk before the next week is planned.",
       "known_pain_lasting": "A known pain ({place}) in the check-ins three weeks running. ATK recommends that pain which lasts in young people is seen by an adult, ideally a physiotherapist. It may be worth a talk.",
       "signs": "Signs: {signs}"
     },
@@ -2784,6 +2794,7 @@
       "pain": "Pain",
       "sleep_short": "Short sleep",
       "sleep_below_minimum": "Too little sleep",
+      "changed_for_pain": "Pain or injury several times",
       "known_pain_lasting": "Known pain for three weeks"
     },
     "resolve": {
@@ -6509,6 +6520,140 @@
       "withdrawTitle": "Withdraw your yes?",
       "withdrawBody": "The AI stops reading your rides from Garmin straight away. Your rides and everything else stay as they are.",
       "withdrawn": "Your yes has been withdrawn."
+    }
+  },
+  "changes": {
+    "why": "Why? You need not answer.",
+    "note": "Comment",
+    "noteWho": "Only the rider and the coaches can read the comment.",
+    "reason": {
+      "ill": "Ill",
+      "pain": "Pain or injury",
+      "tired": "Tired",
+      "school": "School or work",
+      "weather": "Weather",
+      "time": "Time",
+      "travel": "Travel",
+      "other": "Other"
+    },
+    "patterns": {
+      "title": "Changes to the plan",
+      "hint": "Sessions moved or skipped in the last eight weeks, and the patterns Kadence sees in them.",
+      "empty": "No sessions were moved or skipped in the last eight weeks.",
+      "counts": "{moved} moved · {skipped} skipped",
+      "weekday": "Often on {day}s: {count} of {total} changes hit a session on that day. Another day may suit better.",
+      "weekdayWhy": "Often on {day}s: {count} of {total} changes hit a session on that day, most often for \"{reason}\". Another day may suit better.",
+      "reason": "The reason was most often \"{reason}\": {count} of {total} changes.",
+      "long": "Long sessions: {count} of {total} changes hit a session of two hours or more. They might be split or put where there is more time.",
+      "strength": "Strength: {count} of {total} changes hit a strength session. Another day or a shorter version may be easier to reach.",
+      "moved": "moved to {day}",
+      "skipped": "skipped",
+      "unskipped": "planned again",
+      "byCoach": "by the coach",
+      "plannerHint": "Patterns in the riders' changes",
+      "viaAi": "via own AI"
+    },
+    "skip": {
+      "title": "Skip the session",
+      "body": "It stays in the calendar, grey, and does not count in the hours.",
+      "confirm": "Skip",
+      "done": "The session is skipped.",
+      "undo": "Undo",
+      "undone": "The session is planned again.",
+      "line": "Skipped: {reason}",
+      "lineNoReason": "Skipped"
+    }
+  },
+  "connect": {
+    "metaTitle": "Connect your AI",
+    "title": "{client} would like to read your training",
+    "returnsTo": "When you have answered, Kadence sends you back to {host}.",
+    "workspace": "Workspace",
+    "workspaceOne": "The connection is for {workspace}.",
+    "mayTitle": "What the assistant may do",
+    "mayNotTitle": "The assistant cannot",
+    "mayNotOthers": "see anyone else's data, your teammates' included",
+    "mayNotGarmin": "read rides that came in from Garmin",
+    "where": "What the assistant reads goes to the service you chose yourself, which may be outside the EU. You can remove the connection again under Settings → Your AI.",
+    "name": "The assistant gave its name itself. The address above is the one you can trust.",
+    "accept": "Yes, give access",
+    "deny": "No thanks",
+    "back": "Back",
+    "error": "That did not work. Try again in a moment.",
+    "unknownTitle": "Kadence does not know the assistant",
+    "unknownBody": "Start the connection again from your assistant.",
+    "refused": {
+      "notRider": "For now only riders can connect their own AI, and only to their own data. Everything else in Kadence works as before.",
+      "tooYoung": "You can connect an AI yourself from the year you turn 15. That is what the Danish data protection act says. Everything else in Kadence works as before."
+    },
+    "mayHint": "You decide. Reading is on, changing and deleting are off until you turn them on. You can change it any time under Settings → AI connections.",
+    "mayNotSend": "send anything, neither messages nor mails"
+  },
+  "aiConnections": {
+    "title": "Your AI",
+    "intro": "Here are the assistants you have given access to your training in Kadence, such as Claude, Le Chat or ChatGPT. The connections are for this workspace, and only you can see them.",
+    "empty": "You have not connected an assistant yet.",
+    "created": "Connected {date}",
+    "lastUsed": "Last used {when}",
+    "neverUsed": "Not used yet",
+    "remove": "Remove",
+    "removeTitle": "Remove {name}?",
+    "removeBody": "The assistant can no longer read your training from the moment you remove it. To use it again, connect it anew.",
+    "removed": "The connection is removed.",
+    "howTitle": "How to connect",
+    "howBody": "Add Kadence as a connection (a connector) in your assistant with the address here. The assistant sends you to Kadence, where you sign in and say yes.",
+    "address": "Address:",
+    "claude": "Claude: add a custom connector under Settings → Connectors. It also works with a free account.",
+    "leChat": "Le Chat: add an MCP connector and choose sign-in with OAuth.",
+    "chatgpt": "ChatGPT: OpenAI today lets only Business, Enterprise and Edu accounts use custom connections in full. With Pro it can only read.",
+    "where": "What the assistant reads goes to the service you chose, which may be outside the EU. Rides from Garmin are left out.",
+    "refused": {
+      "notRider": "For now only riders can connect their own AI, and only to their own data. Everything else in Kadence works as before.",
+      "tooYoung": "You can connect an AI yourself from the year you turn 15. That is what the Danish data protection act says. Everything else in Kadence works as before."
+    },
+    "permissions": {
+      "title": "What may it do?",
+      "saved": "Saved. It holds from the assistant's next call.",
+      "always": "Whatever you switch on, your AI can touch only your own data, never anyone else's, and it never sends anything. Everything it changes or deletes you can undo here for 30 days.",
+      "group": {
+        "read": "Read",
+        "write": "Change",
+        "delete": "Delete"
+      },
+      "read_sessions": "Your sessions and your calendar",
+      "read_rides": "Your rides",
+      "read_checkins": "Your check-ins",
+      "read_form": "Your form",
+      "read_season": "Your season plan",
+      "write_checkin": "Save the day's check-in",
+      "write_ride_feedback": "Say how hard a ride was, and a note",
+      "write_move_skip": "Move and skip sessions",
+      "write_sessions": "Lay and change sessions in your calendar",
+      "delete_sessions": "Delete sessions",
+      "delete_manual": "Delete activities you entered by hand",
+      "delete_rides": "Delete rides",
+      "delete_checkins": "Delete check-ins"
+    },
+    "actions": {
+      "title": "What your AI has done",
+      "hint": "What your AI changed or deleted in the last 30 days. Undo puts it back as it was.",
+      "empty": "Your AI has not changed or deleted anything.",
+      "undo": "Undo",
+      "undone": "Undone",
+      "undoneNow": "It is back as it was.",
+      "tool": {
+        "save_my_checkin": "Saved a check-in",
+        "rate_my_ride": "Said how hard a ride was",
+        "move_my_session": "Moved a session",
+        "skip_my_session": "Skipped a session",
+        "unskip_my_session": "Planned a session again",
+        "add_my_session": "Laid a session",
+        "update_my_session": "Changed a session",
+        "delete_my_session": "Deleted a session",
+        "delete_my_manual_activity": "Deleted an activity",
+        "delete_my_ride": "Deleted a ride",
+        "delete_my_checkin": "Deleted a check-in"
+      }
     }
   }
 }
