@@ -8,6 +8,8 @@ import { todayInCopenhagen } from "@/core/dates";
 import { searchParamsOf } from "@/modules/mcp/authorize-query";
 import { describeClient } from "@/modules/mcp/connections";
 import { consentWorkspaces } from "@/modules/mcp/consent-view";
+import { featureOn } from "@/core/features";
+import { offeredPermissions } from "@/modules/mcp/permissions";
 import { ConsentForm } from "./consent-form";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -60,7 +62,11 @@ export default async function ConsentPage({
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <ConsentForm workspaces={workspaces} active={active ?? null} />
+        <ConsentForm
+          workspaces={workspaces}
+          active={active ?? null}
+          offered={offeredPermissions(featureOn("garminMcp"))}
+        />
       </CardContent>
     </Card>
   );

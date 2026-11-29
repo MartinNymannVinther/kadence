@@ -3,6 +3,7 @@ import { z } from "zod";
 import { activities } from "@/core/db/schema";
 import { withOrgContext, type OrgContext } from "@/core/db/tenant";
 import { getInsights } from "@/modules/insight/service";
+import { seesGarminNumbers } from "../garmin-numbers";
 import { defineTool, ToolRefusal } from "../tool";
 
 /** Whether any ride of the rider's came in through Garmin, ever. */
@@ -35,8 +36,10 @@ export const getMyForm = defineTool({
   permission: "read_form",
   role: "rider",
   readOnly: true,
-  run: async ({ ctx, riderId, today }, input) => {
-    if (await hasGarminRides(ctx, riderId))
+  run: async (caller, input) => {
+    const { ctx, riderId, today } = caller;
+    // Built in part on Garmin's rides: only where the rider let the assistant read them (ADR 0121).
+    if (!seesGarminNumbers(caller) && (await hasGarminRides(ctx, riderId)))
       throw new ToolRefusal(
         "The rider's form is built in part on rides from Garmin, and Garmin's data is not given to an assistant. The rider can see the form in Kadence.",
       );

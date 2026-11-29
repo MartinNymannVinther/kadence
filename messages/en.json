@@ -6575,6 +6575,7 @@
     "mayNotOthers": "see anyone else's data, your teammates' included",
     "mayNotGarmin": "read rides that came in from Garmin",
     "where": "What the assistant reads goes to the service you chose yourself, which may be outside the EU. You can remove the connection again under Settings → Your AI.",
+    "whereGarmin": "What the assistant reads goes to the service you chose, which may be outside the EU. The numbers from rides from Garmin go only if you turn it on.",
     "name": "The assistant gave its name itself. The address above is the one you can trust.",
     "accept": "Yes, give access",
     "deny": "No thanks",
@@ -6607,6 +6608,7 @@
     "leChat": "Le Chat: add an MCP connector and choose sign-in with OAuth.",
     "chatgpt": "ChatGPT: OpenAI today lets only Business, Enterprise and Edu accounts use custom connections in full. With Pro it can only read.",
     "where": "What the assistant reads goes to the service you chose, which may be outside the EU. Rides from Garmin are left out.",
+    "whereGarmin": "What the assistant reads goes to the service you chose, which may be outside the EU. The numbers from rides from Garmin go only if you turn it on.",
     "refused": {
       "notRider": "For now only riders can connect their own AI, and only to their own data. Everything else in Kadence works as before.",
       "tooYoung": "You can connect an AI yourself from the year you turn 15. That is what the Danish data protection act says. Everything else in Kadence works as before."
@@ -6625,6 +6627,7 @@
       "read_checkins": "Your check-ins",
       "read_form": "Your form",
       "read_season": "Your season plan",
+      "read_garmin_numbers": "The numbers from your rides from Garmin: time, distance, load, heart rate and power",
       "write_checkin": "Save the day's check-in",
       "write_ride_feedback": "Say how hard a ride was, and a note",
       "write_move_skip": "Move and skip sessions",
@@ -6632,7 +6635,8 @@
       "delete_sessions": "Delete sessions",
       "delete_manual": "Delete activities you entered by hand",
       "delete_rides": "Delete rides",
-      "delete_checkins": "Delete check-ins"
+      "delete_checkins": "Delete check-ins",
+      "garminNote": "The numbers go to the maker of your assistant, with \"Garmin\" and your device beside each ride. Data from Garmin must not be used to train an AI. Your form can be read too when it is built on rides from Garmin."
     },
     "actions": {
       "title": "What your AI has done",

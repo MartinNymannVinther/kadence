@@ -4,12 +4,14 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { AiActionsList } from "@/components/mcp/ai-actions-list";
 import { ConnectionsList } from "@/components/mcp/connections-list";
 import { MCP_RESOURCE, mcpOn } from "@/core/auth/mcp";
+import { featureOn } from "@/core/features";
 import { getOrgContext } from "@/core/auth/session";
 import { todayInCopenhagen } from "@/core/dates";
 import { redirect } from "@/i18n/navigation";
 import { listAiActions } from "@/modules/mcp/ai-actions";
 import { listConnections } from "@/modules/mcp/connections";
 import { connectingRider } from "@/modules/mcp/eligibility";
+import { offeredPermissions } from "@/modules/mcp/permissions";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("aiConnections");
@@ -49,6 +51,7 @@ export default async function AiConnectionsPage() {
       ) : (
         <>
           <ConnectionsList
+            offered={offeredPermissions(featureOn("garminMcp"))}
             connections={connections.map((c) => ({
               id: c.id,
               clientName: c.clientName,
@@ -81,7 +84,9 @@ export default async function AiConnectionsPage() {
               <li>{t("leChat")}</li>
               <li>{t("chatgpt")}</li>
             </ul>
-            <p className="text-meta text-2sm leading-relaxed">{t("where")}</p>
+            <p className="text-meta text-2sm leading-relaxed">
+              {t(featureOn("garminMcp") ? "whereGarmin" : "where")}
+            </p>
           </section>
         </>
       )}

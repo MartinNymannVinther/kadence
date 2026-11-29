@@ -17,6 +17,7 @@ export const FEATURES = [
   "foodGuide",
   "teamsGuide",
   "aiConnections",
+  "garminMcp",
 ] as const;
 export type Feature = (typeof FEATURES)[number];
 export type Features = Record<Feature, boolean>;
@@ -30,6 +31,7 @@ type FeatureEnv = Pick<
   | "GUIDE_FOOD"
   | "GUIDE_TEAMS"
   | "MCP"
+  | "GARMIN_MCP"
 >;
 
 /** The installation's features from its environment. Pure, for the tests. */
@@ -42,6 +44,7 @@ export function featuresFrom(source: FeatureEnv): Features {
     foodGuide: source.GUIDE_FOOD === "on",
     teamsGuide: source.GUIDE_TEAMS === "on",
     aiConnections: source.MCP === "on",
+    garminMcp: source.GARMIN_MCP === "on",
   };
 }
 

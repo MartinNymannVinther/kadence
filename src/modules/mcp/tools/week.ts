@@ -2,6 +2,7 @@ import { z } from "zod";
 import { addDaysIso, mondayOf } from "@/core/dates";
 import { listSessions } from "@/modules/training/sessions";
 import { sessionShape } from "../shapes";
+import { seesGarminNumbers } from "../garmin-numbers";
 import { defineTool } from "../tool";
 
 export const getMyWeek = defineTool({
@@ -21,13 +22,14 @@ export const getMyWeek = defineTool({
   permission: "read_sessions",
   role: "rider",
   readOnly: true,
-  run: async ({ ctx, riderId, today }, input) => {
+  run: async (caller, input) => {
+    const { ctx, riderId, today } = caller;
     const monday = mondayOf(input.monday ?? today);
     const sessions = await listSessions(ctx, {
       from: monday,
       to: addDaysIso(monday, 6),
       riderIds: [riderId],
     });
-    return { monday, sessions: sessions.map(sessionShape) };
+    return { monday, sessions: sessions.map((s) => sessionShape(s, seesGarminNumbers(caller))) };
   },
 });

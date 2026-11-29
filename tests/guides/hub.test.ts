@@ -15,6 +15,7 @@ const off: Features = {
   foodGuide: false,
   teamsGuide: false,
   aiConnections: false,
+  garminMcp: false,
 };
 
 describe("the open hub", () => {

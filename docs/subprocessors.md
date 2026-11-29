@@ -256,7 +256,10 @@ allows. Kadence calls no model here and sends nothing by itself.
   was planned. Its time, distance, load, heart rate, power and the day of
   a ride nobody planned stay, and the form, which is built on the rides,
   is not given at all to a rider who has rides from Garmin: Garmin's data
-  does not go to a model the rider chose.
+  does not go to a model the rider chose. Where the installation has
+  `GARMIN_MCP=on` and the rider turns on "Tallene fra dine ture fra
+  Garmin" for a connection, the rides and the form are told in full, each
+  ride with "Garmin [device]" (docs/adr/0121).
 - **Where it goes** is the assistant's maker, wherever they keep it; for
   some that is outside the EU. That is the person's choice for their own
   data, and the consent page says it before the yes.

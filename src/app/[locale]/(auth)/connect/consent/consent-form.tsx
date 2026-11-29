@@ -22,9 +22,11 @@ import type { ConsentWorkspace } from "@/modules/mcp/consent-view";
 export function ConsentForm({
   workspaces,
   active,
+  offered,
 }: {
   workspaces: ConsentWorkspace[];
   active: string | null;
+  offered: readonly Permission[];
 }) {
   const t = useTranslations("connect");
   const allowed = workspaces.filter((w) => w.refused === null);
@@ -112,7 +114,12 @@ export function ConsentForm({
           <section className="flex flex-col gap-2">
             <h2 className="text-sm font-semibold">{t("mayTitle")}</h2>
             <p className="text-meta text-2sm leading-relaxed">{t("mayHint")}</p>
-            <PermissionSwitches value={permissions} onChange={setPermissions} disabled={pending} />
+            <PermissionSwitches
+              value={permissions}
+              onChange={setPermissions}
+              disabled={pending}
+              offered={offered}
+            />
           </section>
           <section className="flex flex-col gap-1.5">
             <h2 className="text-sm font-semibold">{t("mayNotTitle")}</h2>
@@ -122,7 +129,9 @@ export function ConsentForm({
               <li>{t("mayNotGarmin")}</li>
             </ul>
           </section>
-          <p className="text-meta text-2sm leading-relaxed">{t("where")}</p>
+          <p className="text-meta text-2sm leading-relaxed">
+            {t(offered.includes("read_garmin_numbers") ? "whereGarmin" : "where")}
+          </p>
           <p className="text-meta text-2sm leading-relaxed">{t("name")}</p>
         </>
       )}

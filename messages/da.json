@@ -6575,6 +6575,7 @@
     "mayNotOthers": "se andres data, heller ikke dine holdkammeraters",
     "mayNotGarmin": "læse ture, der er kommet ind fra Garmin",
     "where": "Det, assistenten læser, sendes til den tjeneste, du selv har valgt, og den kan ligge uden for EU. Du kan fjerne forbindelsen igen under Indstillinger → Din AI.",
+    "whereGarmin": "Det, assistenten læser, sendes til den tjeneste, du har valgt, og den kan ligge uden for EU. Tallene fra ture fra Garmin kommer kun med, hvis du slår det til.",
     "name": "Navnet på assistenten har den selv opgivet. Adressen ovenfor er den, du kan stole på.",
     "accept": "Ja, giv adgang",
     "deny": "Nej tak",
@@ -6607,6 +6608,7 @@
     "leChat": "Le Chat: tilføj en MCP-connector, og vælg login med OAuth.",
     "chatgpt": "ChatGPT: OpenAI lader i dag kun Business-, Enterprise- og Edu-konti bruge egne forbindelser fuldt ud. Med Pro kan den kun læse.",
     "where": "Det, assistenten læser, sendes til den tjeneste, du har valgt, og den kan ligge uden for EU. Ture fra Garmin kommer ikke med.",
+    "whereGarmin": "Det, assistenten læser, sendes til den tjeneste, du har valgt, og den kan ligge uden for EU. Tallene fra ture fra Garmin kommer kun med, hvis du slår det til.",
     "refused": {
       "notRider": "Lige nu kan kun ryttere forbinde deres egen AI, og kun til deres egne data. Alt andet i Kadence virker som før.",
       "tooYoung": "Du kan selv forbinde en AI fra det år, du fylder 15. Sådan siger databeskyttelsesloven. Alt andet i Kadence virker som før."
@@ -6625,6 +6627,7 @@
       "read_checkins": "Dine check-ins",
       "read_form": "Din form",
       "read_season": "Din sæsonplan",
+      "read_garmin_numbers": "Tallene fra dine ture fra Garmin: tid, distance, belastning, puls og watt",
       "write_checkin": "Gemme dagens check-in",
       "write_ride_feedback": "Skrive hvor hårdt en tur var, og en note",
       "write_move_skip": "Flytte og springe træningspas over",
@@ -6632,7 +6635,8 @@
       "delete_sessions": "Slette træningspas",
       "delete_manual": "Slette aktiviteter, du har skrevet ind i hånden",
       "delete_rides": "Slette ture",
-      "delete_checkins": "Slette check-ins"
+      "delete_checkins": "Slette check-ins",
+      "garminNote": "Tallene sendes til den, der laver din assistent, med „Garmin“ og din enhed ved hver tur. Data fra Garmin må ikke bruges til at træne en AI. Din form kan også læses, når den bygger på ture fra Garmin."
     },
     "actions": {
       "title": "Det har din AI gjort",

@@ -1,0 +1,2 @@
+ALTER TABLE "ai_connections" DROP CONSTRAINT "ai_connections_permissions";--> statement-breakpoint
+ALTER TABLE "ai_connections" ADD CONSTRAINT "ai_connections_permissions" CHECK ("ai_connections"."permissions" <@ array['read_sessions','read_rides','read_checkins','read_form','read_season','read_garmin_numbers','write_checkin','write_ride_feedback','write_move_skip','write_sessions','delete_sessions','delete_manual','delete_rides','delete_checkins']::text[]);
