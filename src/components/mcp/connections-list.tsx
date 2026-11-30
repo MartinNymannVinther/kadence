@@ -23,7 +23,13 @@ export type ConnectionItem = {
  * what the person lets it do (docs/adr/0120), and a way to remove it,
  * which holds at once.
  */
-export function ConnectionsList({ connections }: { connections: ConnectionItem[] }) {
+export function ConnectionsList({
+  connections,
+  offered,
+}: {
+  connections: ConnectionItem[];
+  offered: readonly Permission[];
+}) {
   const t = useTranslations("aiConnections");
   const locale = useLocale();
   const { run } = useRun();
@@ -70,7 +76,7 @@ export function ConnectionsList({ connections }: { connections: ConnectionItem[]
             {t("remove")}
             <span className="sr-only">{` ${c.clientName}`}</span>
           </ConfirmButton>
-          <ConnectionPermissions id={c.id} initial={c.permissions} />
+          <ConnectionPermissions id={c.id} initial={c.permissions} offered={offered} />
         </li>
       ))}
     </ul>

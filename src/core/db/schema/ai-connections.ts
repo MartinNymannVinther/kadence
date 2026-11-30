@@ -52,7 +52,7 @@ export const aiConnections = pgTable(
     check("ai_connections_host", sql`char_length(${t.clientHost}) between 1 and 255`),
     check(
       "ai_connections_permissions",
-      sql`${t.permissions} <@ array['read_sessions','read_rides','read_checkins','read_form','read_season','write_checkin','write_ride_feedback','write_move_skip','write_sessions','delete_sessions','delete_manual','delete_rides','delete_checkins']::text[]`,
+      sql`${t.permissions} <@ array['read_sessions','read_rides','read_checkins','read_form','read_season','read_garmin_numbers','write_checkin','write_ride_feedback','write_move_skip','write_sessions','delete_sessions','delete_manual','delete_rides','delete_checkins']::text[]`,
     ),
     check(
       "ai_connections_scopes",

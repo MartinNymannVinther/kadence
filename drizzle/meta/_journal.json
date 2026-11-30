@@ -470,6 +470,13 @@
       "when": 1795856156193,
       "tag": "0066_ai_permissions_and_undo",
       "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "7",
+      "when": 1795950360708,
+      "tag": "0067_garmin_numbers_switch",
+      "breakpoints": true
     }
   ]
 }

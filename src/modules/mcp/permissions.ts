@@ -14,6 +14,7 @@ export const READ_PERMISSIONS = [
   "read_checkins",
   "read_form",
   "read_season",
+  "read_garmin_numbers",
 ] as const;
 
 export const WRITE_PERMISSIONS = [
@@ -37,8 +38,19 @@ export const PERMISSIONS = [
 ] as const;
 export type Permission = (typeof PERMISSIONS)[number];
 
-/** A new connection: everything it can read, nothing it can change. */
-export const DEFAULT_PERMISSIONS: readonly Permission[] = READ_PERMISSIONS;
+/**
+ * A new connection: everything it can read, nothing it can change — and
+ * not the numbers of rides from Garmin, which the rider turns on
+ * themselves, where the installation offers it (docs/adr/0121).
+ */
+export const DEFAULT_PERMISSIONS: readonly Permission[] = READ_PERMISSIONS.filter(
+  (p) => p !== "read_garmin_numbers",
+);
+
+/** The switches this installation offers: Garmin's numbers only with `GARMIN_MCP=on`. */
+export function offeredPermissions(garminMcp: boolean): readonly Permission[] {
+  return garminMcp ? PERMISSIONS : PERMISSIONS.filter((p) => p !== "read_garmin_numbers");
+}
 
 export const PERMISSION_GROUPS = [
   { key: "read", permissions: READ_PERMISSIONS },

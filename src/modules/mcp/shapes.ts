@@ -1,4 +1,5 @@
 import type { CheckinRow } from "@/core/db/schema";
+import { garminAttribution } from "@/modules/devices/attribution";
 import type { RecentRide } from "@/modules/today/recent-rides";
 import type { CalendarSession } from "@/modules/training/sessions";
 
@@ -11,7 +12,10 @@ import type { CalendarSession } from "@/modules/training/sessions";
  * was ridden, the session it was planned as, and what the rider said of
  * it — how hard, how it felt, the note. Garmin's own numbers (time,
  * distance, load, heart rate, power, the day it was recorded) do not go
- * to a model the rider chose (docs/adr/0118, amended 28 November 2026; ADR 0112). Pure.
+ * to a model the rider chose (docs/adr/0118, amended 28 November 2026; ADR 0112),
+ * unless the installation offers it and the rider has turned it on: then a
+ * ride from Garmin is told in full, with "Garmin [device]" beside it
+ * (docs/adr/0121). Pure.
  */
 
 export const TEXT_CHARS = 2000;
@@ -30,7 +34,7 @@ const whole = (n: number | null | undefined) => (typeof n === "number" ? Math.ro
 
 export const fromGarmin = (source: string | null | undefined) => source === "garmin";
 
-export function sessionShape(s: CalendarSession) {
+export function sessionShape(s: CalendarSession, garminNumbers = false) {
   const ride = s.activity;
   return {
     id: s.id,
@@ -45,13 +49,14 @@ export function sessionShape(s: CalendarSession) {
     meetingPlace: text(s.meetingPlace, TITLE_CHARS),
     structure: s.structure ?? null,
     ridden: ride
-      ? fromGarmin(ride.source)
+      ? fromGarmin(ride.source) && !garminNumbers
         ? { fromGarmin: true, rpe: ride.rpe ?? null }
         : {
             minutes: minutes(ride.movingSeconds),
             km: km(ride.distanceM),
             load: whole(ride.load),
             rpe: ride.rpe ?? null,
+            ...(fromGarmin(ride.source) && { attribution: garminAttribution(ride) }),
           }
       : null,
     comments: s.commentCount,
@@ -93,9 +98,17 @@ export function garminRideShape(r: RecentRide) {
   };
 }
 
-/** Any ride: Kadence's numbers for one of its own, the rider's part for one from Garmin. */
-export const anyRideShape = (r: RecentRide) =>
-  fromGarmin(r.source) ? garminRideShape(r) : rideShape(r);
+/**
+ * Any ride: in full for one of Kadence's own, and for one from Garmin
+ * where the rider let the assistant read Garmin's numbers, with "Garmin
+ * [device]" beside it; otherwise the rider's own part.
+ */
+export const anyRideShape = (r: RecentRide, garminNumbers = false) =>
+  !fromGarmin(r.source)
+    ? rideShape(r)
+    : garminNumbers
+      ? { ...rideShape(r), attribution: garminAttribution(r) }
+      : garminRideShape(r);
 
 export function checkinShape(c: CheckinRow) {
   return {

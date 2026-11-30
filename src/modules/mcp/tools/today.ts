@@ -4,6 +4,7 @@ import { recentRides } from "@/modules/today/recent-rides";
 import { listSessions } from "@/modules/training/sessions";
 import { getCheckin } from "@/modules/wellbeing/checkins";
 import { anyRideShape, sessionShape } from "../shapes";
+import { seesGarminNumbers } from "../garmin-numbers";
 import { defineTool } from "../tool";
 
 export const getToday = defineTool({
@@ -16,7 +17,9 @@ export const getToday = defineTool({
   permission: "read_sessions",
   role: "rider",
   readOnly: true,
-  run: async ({ ctx, riderId, today, permissions }) => {
+  run: async (caller) => {
+    const { ctx, riderId, today, permissions } = caller;
+    const garmin = seesGarminNumbers(caller);
     // Rides and the check-in only where the person lets the assistant read them (docs/adr/0120).
     const rides = permissions.includes("read_rides");
     const checkins = permissions.includes("read_checkins");
@@ -27,8 +30,8 @@ export const getToday = defineTool({
     ]);
     return {
       today,
-      sessions: sessions.map(sessionShape),
-      ...(rides && { rides: ridden.map(anyRideShape) }),
+      sessions: sessions.map((s) => sessionShape(s, garmin)),
+      ...(rides && { rides: ridden.map((r) => anyRideShape(r, garmin)) }),
       ...(checkins && { checkinDone: checkin !== null }),
     };
   },

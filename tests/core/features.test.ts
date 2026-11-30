@@ -23,9 +23,11 @@ const REQUIRED = {
 };
 
 describe("the installation's features", () => {
-  it("are all on by default", () => {
+  it("are all on by default, but Garmin's numbers for an assistant, which wait for Garmin's written yes", () => {
     const parsed = EnvSchema.parse(REQUIRED);
-    expect(Object.values(featuresFrom(parsed)).every((on) => on)).toBe(true);
+    const { garminMcp, ...rest } = featuresFrom(parsed);
+    expect(Object.values(rest).every((on) => on)).toBe(true);
+    expect(garminMcp).toBe(false);
   });
 
   it("go off one at a time", () => {
@@ -38,6 +40,7 @@ describe("the installation's features", () => {
       foodGuide: false,
       teamsGuide: true,
       aiConnections: true,
+      garminMcp: false,
     });
   });
 
@@ -65,6 +68,7 @@ describe("a parked path", () => {
     foodGuide: false,
     teamsGuide: false,
     aiConnections: false,
+    garminMcp: false,
   };
 
   it("is each parked part's page and everything under it, while the part is off", () => {

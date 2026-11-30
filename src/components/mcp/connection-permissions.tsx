@@ -11,9 +11,11 @@ import { PermissionSwitches } from "./permission-switches";
 export function ConnectionPermissions({
   id,
   initial,
+  offered,
 }: {
   id: string;
   initial: readonly Permission[];
+  offered: readonly Permission[];
 }) {
   const t = useTranslations("aiConnections.permissions");
   const { run, pending } = useRun();
@@ -27,6 +29,7 @@ export function ConnectionPermissions({
         <PermissionSwitches
           value={value}
           disabled={pending}
+          offered={offered}
           onChange={async (next) => {
             const before = value;
             setValue(next);

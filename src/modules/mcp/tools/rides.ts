@@ -1,5 +1,6 @@
 import { recentRides } from "@/modules/today/recent-rides";
 import { anyRideShape } from "../shapes";
+import { seesGarminNumbers } from "../garmin-numbers";
 import { defineTool } from "../tool";
 import { DayRange, dayRange } from "./range";
 
@@ -13,12 +14,14 @@ export const listMyRides = defineTool({
   permission: "read_rides",
   role: "rider",
   readOnly: true,
-  run: async ({ ctx, riderId, today }, input) => {
+  run: async (caller, input) => {
+    const { ctx, riderId, today } = caller;
+    const garmin = seesGarminNumbers(caller);
     const range = dayRange(input, today);
     const rides = await recentRides(ctx, riderId, range);
     return {
       ...range,
-      rides: rides.map(anyRideShape),
+      rides: rides.map((r) => anyRideShape(r, garmin)),
     };
   },
 });

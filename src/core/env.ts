@@ -165,6 +165,10 @@ export const EnvShape = z.object({
   // /api/mcp, the OAuth endpoints it signs in through and the page "Din AI".
   // "off" answers them with 404; the connections already given stay.
   MCP: z.enum(["off", "on"]).default("on"),
+  // Whether a rider may let their own assistant read the numbers of their
+  // rides from Garmin (docs/adr/0121). Off until Garmin has confirmed it in
+  // writing; on, the rider still turns it on for each connection.
+  GARMIN_MCP: z.enum(["off", "on"]).default("off"),
   // Whether that page reads Cykling Danmark's team list and points lists
   // (src/modules/teams/dcu). An external service that has not yet said
   // yes to being read: "off" leaves the page with the UCI's part alone.
